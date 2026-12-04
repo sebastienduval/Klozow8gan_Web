@@ -5,19 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agizow8ganak (Les nombres)</title>
     <link rel="stylesheet" href="klozow8gan.css">
-    <a href="index.html">Accueil</a>    
+    <a href="index.html">Accueil</a>
 </head>
 <body>
-    <script src="number.js"></script> 
+    <script src="number.js"></script>
+    <script src="talk.js"></script>
     <h1>Agizow8ganak (Les nombres)</h1>
     <h3>Écris un nombre en nombre pour le traduire en Abénaki.</h3>
     <input type="text" id="NumberInput" value="2023">
     <button onclick="UpdateNumber()">Convertis</button>
+    <label>
+        <input type="checkbox" id="EnableAudioCheckbox" checked>
+        Audio
+    </label>
     <br/>
     <script>
+        const soundFiles = [
+            "sounds/numbers/taba.wav",
+            "sounds/numbers/pazokw.wav",
+            "sounds/numbers/nis.wav",
+            "sounds/numbers/nas.wav",
+            "sounds/numbers/iaw.wav",
+            "sounds/numbers/n8lan.wav",
+            "sounds/numbers/ngwed8s.wav",
+            "sounds/numbers/t8baw8s.wav",
+            "sounds/numbers/ns8zek.wav",
+            "sounds/numbers/noliwi.wav",
+            "sounds/numbers/mdala.wav",
+            "sounds/numbers/ngwed8kaw.wav",
+            "sounds/numbers/nis8kaw.wav",
+            "sounds/numbers/nas8kaw.wav",
+            "sounds/numbers/iaw8kaw.wav",
+            "sounds/numbers/n8nn8kaw.wav",
+            "sounds/numbers/nisinska.wav",
+            "sounds/numbers/nasinska.wav",
+            "sounds/numbers/iawinska.wav",
+            "sounds/numbers/n8nninska.wav",
+            "sounds/numbers/kasinska.wav"
+        ];
+
+        const wordSoundMap = Object.fromEntries(
+            soundFiles.map((path) => {
+                const fileName = path.split("/").pop().replace(/\.[^/.]+$/, "").toLowerCase();
+                return [fileName, path];
+            })
+        );
+
         function UpdateNumber()
         {
-            document.getElementById("number").innerHTML = GenerateNumber(document.getElementById("NumberInput").value);
+            const abenakiText = GenerateNumber(document.getElementById("NumberInput").value);
+            document.getElementById("number").innerHTML = abenakiText;
+
+            const audioEnabled = document.getElementById("EnableAudioCheckbox").checked;
+            if (audioEnabled && typeof playWordsInSequence === "function")
+            {
+                playWordsInSequence(abenakiText.toLowerCase(), wordSoundMap, { gapMs: 60 });
+            }
         }
 
         function GenerateNumberTable()
@@ -37,14 +80,13 @@
             innerHTML += '</table>';
             element.innerHTML += innerHTML;
         }
-
     </script>
     <p id="number"></p>
 
     <p id="number_table">
-    </p>  
+    </p>
     <script>
         GenerateNumberTable();
-    </script>          
+    </script>
 </body>
 </html>
