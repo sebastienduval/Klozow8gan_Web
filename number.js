@@ -19,7 +19,7 @@ function GenerateNumber(number, type=NumberType.Neutral)
 
     const Tens = [ "nisinska", "nasinska", "iawinska", "n8nninska", "ngwed8s kasinska", "t8baw8s kasinska", "ns8zek kasinska", "noliwi kasinska" ];
     const Hundreds = [ "ngwedatgwa", "nisatgwa", "nasatgwa", "iawatgwa", "n8nnatgwa", "ngwed8s kasatgwa", "t8baw8s kasatgwa", "ns8zek kasatgwa", "noliwi kasatgwa" ];
-    const Thousands = [ "ngwed8mkwaki", "nis8mkwaki", "nas8mkwaki", "iaw8mkwaki", "n8nn8mkwaki", "ngwed8s kas8mkwaki", "ngwed8s kas8mkwaki", "t8baw8s kas8mkwaki", "ns8zek kas8mkwaki", "noliwi kas8mkwaki" ];
+    const Thousands = [ "ngwed8mkwaki", "nis8mkwaki", "nas8mkwaki", "iaw8mkwaki", "n8nn8mkwaki", "ngwed8s kas8mkwaki", "t8baw8s kas8mkwaki", "ns8zek kas8mkwaki", "noliwi kas8mkwaki" ];
 
     let result = "";
     if (number < 10)
