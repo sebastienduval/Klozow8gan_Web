@@ -122,9 +122,22 @@ function speakCurrentWord() {
     if (!currentLetter || !currentTextualNumber) {
         return;
     }
+
+    setRepeatButtonEnabled(false);
     SayLetter(currentLetter);
     Pause(100);
     SayNumber(currentTextualNumber);
+    enqueueSpeech(()=>setRepeatButtonEnabled(true));
+}
+
+function getRepeatButton()
+{
+    return document.getElementById('repeat-button');     
+}
+
+function setRepeatButtonEnabled(enabled)
+{
+    getRepeatButton().disabled = !enabled;    
 }
 
 function renderCurrentDrawDisplay() {
