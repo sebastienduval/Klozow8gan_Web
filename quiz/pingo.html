@@ -68,6 +68,7 @@
 
         .board-controls {
             display: flex;
+            align-items: center;
             gap: 0.75rem;
             flex-wrap: wrap;
             margin-top: 1rem;
@@ -85,6 +86,15 @@
         .board-controls button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+        }
+
+        .audio-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 1rem;
+            cursor: pointer;
+            user-select: none;
         }
 
         .pingo-info {
@@ -119,14 +129,20 @@
         <div class="pingo-info">
             <div><strong>Agizow8gan :</strong> <span id="current-drawn-abenaki">---</span></div>
             <div><strong>Tirages :</strong> <span id="draw-count">0 / 75</span></div>
-            <div id=history hidden><strong>Historique :</strong> <span id="drawn-list"></span></div>
-            <div id="status-text">Générez une nouvelle partie pour commencer.</div>
+            <div id="history" hidden><strong>Historique :</strong> <span id="drawn-list"></span></div>
+            <div id="status-text">Appuyez sur Démarrer pour tirer le premier mot.</div>
         </div>
 
         <section id="pingo-board"></section>
 
         <div class="board-controls">
-            <button id="next-button">Suivant</button>
+            <button id="start-button">Démarrer</button>
+            <label class="audio-toggle" for="audio-checkbox">
+                <input type="checkbox" id="audio-checkbox">
+                Audio
+            </label>
+            <button id="repeat-button" disabled>Répéter</button>
+            <button id="next-button" disabled>Suivant</button>
             <button id="new-game-button">Nouvelle partie</button>
         </div>
 
@@ -138,6 +154,7 @@
     </div>
 
     <script src="../number.js"></script>
+    <script src="../talk.js"></script>    
     <script src="./pingo.js"></script>
 </body>
 </html>

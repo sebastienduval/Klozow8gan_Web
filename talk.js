@@ -25,7 +25,7 @@ async function playWordsInSequence(text, soundMap, { skipMissing = true, gapMs =
             throw new Error(`No sound found for word: "${words[i]}"`);
         }
 
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
             const audio = new Audio(src);
 
             const cleanupAndResolve = () => {
@@ -37,7 +37,7 @@ async function playWordsInSequence(text, soundMap, { skipMissing = true, gapMs =
             audio.onended = cleanupAndResolve;
             audio.onerror = (err) => {
                 console.warn(`Failed to play audio "${src}" for "${words[i]}":`, err);
-                cleanupAndResolve(); // Continue sequence even if one file fails
+                cleanupAndResolve();
             };
 
             audio.play().catch((playErr) => {
@@ -50,4 +50,86 @@ async function playWordsInSequence(text, soundMap, { skipMissing = true, gapMs =
             await new Promise((resolve) => setTimeout(resolve, gapMs));
         }
     }
+}
+
+// Shared playback queue so consecutive calls run one after another
+let speechQueue = Promise.resolve();
+
+function enqueueSpeech(taskFn) {
+    speechQueue = speechQueue
+        .catch(() => {}) // Keep queue alive even if an earlier task warned/errored
+        .then(taskFn);
+    return speechQueue;
+}
+
+function Pause(ms) {
+    return enqueueSpeech(() => new Promise((resolve) => setTimeout(resolve, Math.max(0, ms || 0))));
+}
+
+function SayNumber(number, gapInMs = 0) {
+    const soundFiles = [
+        "/sounds/numbers/taba.wav",
+        "/sounds/numbers/pazokw.wav",
+        "/sounds/numbers/nis.wav",
+        "/sounds/numbers/nas.wav",
+        "/sounds/numbers/iaw.wav",
+        "/sounds/numbers/n8lan.wav",
+        "/sounds/numbers/ngwed8s.wav",
+        "/sounds/numbers/t8baw8s.wav",
+        "/sounds/numbers/ns8zek.wav",
+        "/sounds/numbers/noliwi.wav",
+        "/sounds/numbers/mdala.wav",
+        "/sounds/numbers/ngwed8kaw.wav",
+        "/sounds/numbers/nis8kaw.wav",
+        "/sounds/numbers/nas8kaw.wav",
+        "/sounds/numbers/iaw8kaw.wav",
+        "/sounds/numbers/n8nn8kaw.wav",
+        "/sounds/numbers/nisinska.wav",
+        "/sounds/numbers/nasinska.wav",
+        "/sounds/numbers/iawinska.wav",
+        "/sounds/numbers/n8nninska.wav",
+        "/sounds/numbers/kasinska.wav",
+        "/sounds/numbers/ngwedatgwa.wav",
+        "/sounds/numbers/nisatgwa.wav",
+        "/sounds/numbers/nasatgwa.wav",
+        "/sounds/numbers/iawatgwa.wav",
+        "/sounds/numbers/n8nnatgwa.wav",
+        "/sounds/numbers/kasatgwa.wav",
+        "/sounds/numbers/ngwed8mkwaki.wav",
+        "/sounds/numbers/nis8mkwaki.wav",
+        "/sounds/numbers/nas8mkwaki.wav",
+        "/sounds/numbers/iaw8mkwaki.wav",
+        "/sounds/numbers/n8nn8mkwaki.wav",
+        "/sounds/numbers/kas8mkwaki.wav",
+        "/sounds/numbers/kas8kaw.wav",        
+    ];
+
+    return Say(soundFiles, number, gapInMs);
+}
+
+function SayLetter(letter, gapInMs = 0) {
+    const soundFiles = [
+        "/sounds/letters/p.wav",
+        "/sounds/letters/i.wav",
+        "/sounds/letters/n.wav",
+        "/sounds/letters/g.wav",
+        "/sounds/letters/o.wav",
+    ];
+
+    return Say(soundFiles, letter, gapInMs);
+}
+
+function Say(soundFiles, word, gapInMs = 0) {
+    if (!word || typeof word !== "string") return speechQueue;
+
+    const wordSoundMap = Object.fromEntries(
+        soundFiles.map((path) => {
+            const fileName = path.split("/").pop().replace(/\.[^/.]+$/, "").toLowerCase();
+            return [fileName, path];
+        })
+    );
+
+    return enqueueSpeech(() =>
+        playWordsInSequence(word.toLowerCase(), wordSoundMap, { gapMs: gapInMs })
+    );
 }

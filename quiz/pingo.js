@@ -26,8 +26,11 @@ let drawIndex = -1;
 let boardNumbers = [];
 let selectedCells = [];
 let drawnNumbers = new Set();
+let gameStarted = false;
 let gameOver = false;
 let winningLine = null;
+let currentLetter = '';
+let currentTextualNumber = '';
 
 function getRandomInt(max) {
     return Math.floor(Math.random() * max);
@@ -107,34 +110,58 @@ function buildBoard() {
     }
 }
 
-function updateStatus(message) 
-{
+function updateStatus(message) {
     document.getElementById('status-text').textContent = message;
 }
 
-function generateDrawnList()
-{
+function isAudioChecked() {
+    return document.getElementById('audio-checkbox').checked;
+}
+
+function speakCurrentWord() {
+    if (!currentLetter || !currentTextualNumber) {
+        return;
+    }
+    SayLetter(currentLetter);
+    Pause(100);
+    SayNumber(currentTextualNumber);
+}
+
+function renderCurrentDrawDisplay() {
+    const displayEl = document.getElementById('current-drawn-abenaki');
+    if (drawIndex < 0 || !currentLetter || !currentTextualNumber) {
+        displayEl.textContent = '---';
+        return;
+    }
+
+    const repeatButton = document.getElementById('repeat-button');    
+    if (isAudioChecked()) {
+        displayEl.textContent = '---';
+        repeatButton.disabled = false;
+    } else {
+        displayEl.textContent = currentLetter + '-' + currentTextualNumber;
+        repeatButton.disabled = true;
+    }
+}
+
+function generateDrawnList() {
     let drawList = "";
-    for ( let i = drawIndex; i >= 0; i -- )
-    {
+    for (let i = drawIndex; i >= 0; i--) {
         drawList += GenerateNumber(drawOrder[i]) + "(" + drawOrder[i] + ")";
-        if ( i > 0 )
-        {
+        if (i > 0) {
             drawList += ", ";
         }
     }
     return drawList;
 }
 
-
-function updateDrawInfo() 
-{
+function updateDrawInfo() {
     document.getElementById('draw-count').textContent = `${Math.min(drawIndex + 1, drawOrder.length)} / ${drawOrder.length}`;
     document.getElementById('drawn-list').textContent = generateDrawnList();
 }
 
 function onCellClicked(index) {
-    if (gameOver) {
+    if (gameOver || !gameStarted) {
         return;
     }
 
@@ -184,6 +211,8 @@ function updateCellsAfterValidation() {
 function finishGame() {
     gameOver = true;
     updateCellsAfterValidation();
+    document.getElementById('start-button').disabled = true;
+    document.getElementById('repeat-button').disabled = true;
     document.getElementById('next-button').disabled = true;
     const lineIsValid = winningLine && winningLine.every(index => drawnNumbers.has(getBoardNumberAtIndex(index)));
 
@@ -193,12 +222,9 @@ function finishGame() {
     document.getElementById('summary-panel').hidden = false;
 }
 
-function getColumn(number)
-{
-    for ( const column of PINGO_COLUMNS )
-    {
-        if ( number >= column.min && number <= column.max )
-        {
+function getColumn(number) {
+    for (const column of PINGO_COLUMNS) {
+        if (number >= column.min && number <= column.max) {
             return column.label;
         }
     }
@@ -206,7 +232,7 @@ function getColumn(number)
 }
 
 function drawNextNumber() {
-    if (gameOver) {
+    if (gameOver || !gameStarted) {
         return;
     }
 
@@ -220,31 +246,70 @@ function drawNextNumber() {
 
     const number = drawOrder[drawIndex];
     drawnNumbers.add(number);
-    document.getElementById('current-drawn-abenaki').textContent = getColumn(number) + '-' +  GenerateNumber(number);
+    currentLetter = getColumn(number);
+    currentTextualNumber = GenerateNumber(number);
+
+    renderCurrentDrawDisplay();
+
+    if (isAudioChecked()) {
+        speakCurrentWord();
+    }
+
+    document.getElementById('repeat-button').disabled = false;
     updateDrawInfo();
     updateStatus('Cliquez sur la case correspondant à ce nombre (si il est présent), puis appuyez sur Suivant.');
+}
+
+function startGame() {
+    if (gameStarted || gameOver) {
+        return;
+    }
+
+    gameStarted = true;
+    document.getElementById('start-button').disabled = true;
+    document.getElementById('next-button').disabled = false;
+    drawNextNumber();
+}
+
+function repeatCurrentWord() {
+    if (gameOver || drawIndex < 0) {
+        return;
+    }
+    speakCurrentWord();
+}
+
+function onAudioCheckboxChanged() {
+    renderCurrentDrawDisplay();
 }
 
 function startNewGame() {
     drawOrder = shuffle(Array.from({ length: 75 }, (_, index) => index + 1));
     drawIndex = -1;
     drawnNumbers = new Set();
+    gameStarted = false;
     gameOver = false;
     winningLine = null;
+    currentLetter = '';
+    currentTextualNumber = '';
+
     document.getElementById('summary-panel').hidden = true;
-    document.getElementById('next-button').disabled = false;
+    document.getElementById('start-button').disabled = false;
+    document.getElementById('repeat-button').disabled = true;
+    document.getElementById('next-button').disabled = true;
 
     generateBoardNumbers();
     buildBoard();
     document.getElementById('history').hidden = true;    
     document.getElementById('drawn-list').textContent = '';
     document.getElementById('current-drawn-abenaki').textContent = '---';
-    updateStatus('Nouvelle partie générée. Un numéro a déjà été tiré. Cliquez sur la case correspondante, puis appuyez sur Suivant.');
+    updateStatus('Nouvelle partie prête. Appuyez sur Démarrer pour tirer le premier mot.');
     updateDrawInfo();
-    drawNextNumber();
 }
 
 function initPingo() {
+    document.getElementById('start-button').addEventListener('click', startGame);
+    document.getElementById('audio-checkbox').addEventListener('change', onAudioCheckboxChanged);
+    document.getElementById('repeat-button').addEventListener('click', repeatCurrentWord);
     document.getElementById('next-button').addEventListener('click', drawNextNumber);
     document.getElementById('new-game-button').addEventListener('click', startNewGame);
     startNewGame();

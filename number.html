@@ -20,48 +20,7 @@
     </label>
     <br/>
     <script>
-        const soundFiles = [
-            "sounds/numbers/taba.wav",
-            "sounds/numbers/pazokw.wav",
-            "sounds/numbers/nis.wav",
-            "sounds/numbers/nas.wav",
-            "sounds/numbers/iaw.wav",
-            "sounds/numbers/n8lan.wav",
-            "sounds/numbers/ngwed8s.wav",
-            "sounds/numbers/t8baw8s.wav",
-            "sounds/numbers/ns8zek.wav",
-            "sounds/numbers/noliwi.wav",
-            "sounds/numbers/mdala.wav",
-            "sounds/numbers/ngwed8kaw.wav",
-            "sounds/numbers/nis8kaw.wav",
-            "sounds/numbers/nas8kaw.wav",
-            "sounds/numbers/iaw8kaw.wav",
-            "sounds/numbers/n8nn8kaw.wav",
-            "sounds/numbers/nisinska.wav",
-            "sounds/numbers/nasinska.wav",
-            "sounds/numbers/iawinska.wav",
-            "sounds/numbers/n8nninska.wav",
-            "sounds/numbers/kasinska.wav",
-            "sounds/numbers/ngwedatgwa.wav",
-            "sounds/numbers/nisatgwa.wav",
-            "sounds/numbers/nasatgwa.wav",
-            "sounds/numbers/iawatgwa.wav",
-            "sounds/numbers/n8nnatgwa.wav",
-            "sounds/numbers/kasatgwa.wav",
-            "sounds/numbers/ngwed8mkwaki.wav",
-            "sounds/numbers/nis8mkwaki.wav",
-            "sounds/numbers/nas8mkwaki.wav",                        
-            "sounds/numbers/iaw8mkwaki.wav",
-            "sounds/numbers/n8nn8mkwaki.wav",
-            "sounds/numbers/kas8mkwaki.wav",            
-        ];
 
-        const wordSoundMap = Object.fromEntries(
-            soundFiles.map((path) => {
-                const fileName = path.split("/").pop().replace(/\.[^/.]+$/, "").toLowerCase();
-                return [fileName, path];
-            })
-        );
 
         function UpdateNumber()
         {
@@ -71,7 +30,7 @@
             const audioEnabled = document.getElementById("EnableAudioCheckbox").checked;
             if (audioEnabled && typeof playWordsInSequence === "function")
             {
-                playWordsInSequence(abenakiText.toLowerCase(), wordSoundMap, { gapMs: 60 });
+                SayNumber(abenakiText.toLowerCase(), { gapMs: 0 });
             }
         }
 
