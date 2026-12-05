@@ -124,10 +124,16 @@ function speakCurrentWord() {
     }
 
     setRepeatButtonEnabled(false);
+    setNextButtonnEnabled(false);
     SayLetter(currentLetter);
     Pause(100);
     SayNumber(currentTextualNumber);
-    enqueueSpeech(()=>setRepeatButtonEnabled(true));
+    enqueueSpeech(
+        ()=>
+        {
+            setRepeatButtonEnabled(true);
+            setNextButtonnEnabled(true);
+        });
 }
 
 function getRepeatButton()
@@ -135,9 +141,19 @@ function getRepeatButton()
     return document.getElementById('repeat-button');     
 }
 
+function getNextButton()
+{
+    return document.getElementById('next-button');    
+}
+
 function setRepeatButtonEnabled(enabled)
 {
     getRepeatButton().disabled = !enabled;    
+}
+
+function setNextButtonnEnabled(enabled)
+{
+    getNextButton().disabled = !enabled;    
 }
 
 function renderCurrentDrawDisplay() {
