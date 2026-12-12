@@ -33,7 +33,7 @@ const DIRECTIONS = [
  */
 const WordSearchGame = {
   state: {
-    title: 'Word Search',
+    title: 'Mot caché',
     rows: 0,
     cols: 0,
     grid: [],
@@ -121,14 +121,14 @@ const WordSearchGame = {
         row.map((cell) => String(cell).trim().toUpperCase())
       );
 
-      this.state.title = data.title ? String(data.title).trim() : 'Word Search';
+      this.state.title = data.title ? String(data.title).trim() : 'Mot caché';
       this.state.rows = rows;
       this.state.cols = cols;
       this.state.grid = normalizedGrid;
       this.state.placedWords = this.locateWordsInGrid(data.words, normalizedGrid, rows, cols);
 
       // Update page & header title
-      document.title = `${this.state.title} — Word Search`;
+      document.title = `${this.state.title} — Mot caché`;
       this.dom.puzzleTitle.textContent = this.state.title;
 
       // Reset interactive state and show board
