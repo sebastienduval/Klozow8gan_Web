@@ -395,3 +395,25 @@ button.success:hover:not(:disabled) {
     border-color: var(--highlight);
     background: rgba(245, 158, 11, 0.08);
 }
+.occ-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+.match-link-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+}
+.occ-card.linked .match-link-badge {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--highlight);
+    border-color: rgba(245, 158, 11, 0.5);
+}

@@ -230,15 +230,29 @@ function applyMatchCardLinkState(card, word, meta) {
     card.classList.remove('match-interactive', 'linked');
     card.title = '';
 
+    const existingBadge = card.querySelector('.match-link-badge');
+    if (existingBadge) existingBadge.remove();
+
     if (!selectedMorph) return;
 
     const isLinked = Boolean(getLinkRecordForWord(word, meta));
     card.classList.add('match-interactive');
+
+    const badge = document.createElement('span');
+    badge.className = 'match-link-badge';
+
     if (isLinked) {
         card.classList.add('linked');
+        badge.textContent = 'Lié';
         card.title = `Lié à « ${selectedMorph.morpheme} » — cliquer pour dissocier`;
     } else {
+        badge.textContent = 'Non lié';
         card.title = `Non lié à « ${selectedMorph.morpheme} » — cliquer pour associer`;
+    }
+
+    const topRow = card.querySelector('.occ-card-top');
+    if (topRow) {
+        topRow.appendChild(badge);
     }
 
     card.addEventListener('click', async () => {
@@ -261,7 +275,9 @@ function updateMatchesView() {
         const card = document.createElement('div');
         card.className = 'occ-card';
         card.innerHTML = `
-            <div class="occ-word">${escapeHtml(activeWordFilter)}</div>
+            <div class="occ-card-top">
+                <div class="occ-word">${escapeHtml(activeWordFilter)}</div>
+            </div>
             ${meta?.french ? `<div class="occ-gloss">${escapeHtml(meta.french)} ${meta.type ? `(${escapeHtml(meta.type)})` : ''}</div>` : ''}
             ${meta?.source ? `<div class="occ-ctx">${escapeHtml(meta.source)}</div>` : ''}
         `;
@@ -288,7 +304,9 @@ function renderOccurrences(occs) {
         const div = document.createElement('div');
         div.className = 'occ-card';
         div.innerHTML = `
-            <div class="occ-ctx">${escapeHtml(o.left)}<mark>${escapeHtml(matchText)}</mark>${escapeHtml(o.right)}</div>
+            <div class="occ-card-top">
+                <div class="occ-ctx">${escapeHtml(o.left)}<mark>${escapeHtml(matchText)}</mark>${escapeHtml(o.right)}</div>
+            </div>
             ${meta?.french ? `<div class="occ-gloss">${escapeHtml(meta.french)} ${meta.type ? `[${escapeHtml(meta.type)}]` : ''}</div>` : ''}
             ${meta?.source ? `<div class="occ-ctx">${escapeHtml(meta.source)}</div>` : ''}
         `;
