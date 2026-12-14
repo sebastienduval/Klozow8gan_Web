@@ -1,0 +1,397 @@
+:root {
+    --bg-app: #0f172a;
+    --bg-panel: #1e293b;
+    --bg-input: #0f172a;
+    --border: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --entry-color: #10b981;
+    --highlight: #f59e0b;
+    --danger: #ef4444;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    height: 100vh;
+    overflow: hidden;
+}
+.panel {
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+}
+.panel.right {
+    background-color: var(--bg-app);
+    border-right: none;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 1.1rem;
+    align-items: start;
+}
+.column-stack {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: calc(100vh - 2.2rem);
+    overflow-y: auto;
+}
+h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    border-top: 1px solid #283548;
+    padding-top: 0.75rem;
+}
+.control-group:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+.input-row {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+}
+input[type="text"], input[type="number"], select {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 0.42rem 0.65rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    min-width: 0;
+}
+input[type="number"] {
+    width: 58px;
+    flex: none;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+button {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 0.42rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+button:hover:not(:disabled) {
+    background: var(--accent-hover);
+    color: #fff;
+}
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+button.danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+button.danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #fff;
+}
+button.secondary {
+    background: #334155;
+    color: var(--text-main);
+}
+button.secondary:hover:not(:disabled) {
+    background: #475569;
+}
+button.success {
+    background: var(--entry-color);
+    color: #06281e;
+}
+button.success:hover:not(:disabled) {
+    background: #059669;
+    color: #fff;
+}
+.status-msg {
+    font-size: 0.76rem;
+    min-height: 1.05rem;
+    color: var(--text-muted);
+    word-break: break-word;
+}
+/* Word List */
+.word-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-height: 180px;
+    overflow-y: auto;
+}
+.word-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.22rem 0.45rem;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+}
+.word-chip:hover, .word-chip.active {
+    border-color: var(--highlight);
+    color: var(--highlight);
+}
+.word-chip .del-btn {
+    color: var(--text-muted);
+    font-weight: bold;
+    padding: 0 2px;
+}
+.word-chip .del-btn:hover {
+    color: var(--danger);
+}
+/* Pattern Candidates */
+.pattern-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: 220px;
+    overflow-y: auto;
+}
+.pattern-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.38rem 0.6rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+.pattern-item:hover, .pattern-item.active {
+    border-color: var(--highlight);
+}
+.pattern-str {
+    font-weight: 700;
+    color: var(--highlight);
+}
+.pattern-meta {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+}
+/* Morpheme Manager */
+.morpheme-form, .link-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.morpheme-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+    overflow-y: auto;
+}
+.morpheme-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+.morpheme-card:hover {
+    border-color: var(--accent);
+}
+.morpheme-card.selected {
+    border-color: var(--highlight);
+    background: #172033;
+}
+.morpheme-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+}
+.morpheme-token {
+    font-weight: 700;
+    color: var(--highlight);
+    font-size: 0.86rem;
+}
+.morpheme-type-badge {
+    background: #283548;
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.morpheme-desc {
+    color: var(--text-main);
+    line-height: 1.3;
+}
+.morpheme-actions {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+}
+.morpheme-actions button {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.72rem;
+}
+/* Linked words chips */
+.linked-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+}
+.link-chip {
+    background: #172033;
+    border: 1px solid var(--entry-color);
+    color: var(--text-main);
+    border-radius: 4px;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.link-chip .unlink-btn {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    padding: 0 2px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.link-chip .unlink-btn:hover {
+    color: #fca5a5;
+    background: transparent;
+}
+/* Metrics & Occurrences */
+.metrics-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+.prop-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 0.3rem;
+}
+.prop-key {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.prop-val {
+    font-weight: 600;
+    color: var(--accent);
+    text-align: right;
+    word-break: break-word;
+}
+.occ-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 0.25rem;
+}
+.occ-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+}
+.occ-word {
+    font-weight: 700;
+    color: var(--text-main);
+}
+.occ-ctx {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+.occ-ctx mark {
+    background: rgba(245, 158, 11, 0.25);
+    color: var(--highlight);
+    padding: 0 2px;
+    border-radius: 2px;
+}
+.occ-gloss {
+    color: var(--entry-color);
+    font-size: 0.76rem;
+    margin-top: 0.15rem;
+}
+/* Match cards in matchesList */
+.occ-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+.occ-card.match-interactive {
+    cursor: pointer;
+    border-width: 1.5px;
+    border-color: var(--accent);
+}
+.occ-card.match-interactive:hover {
+    background: #172033;
+}
+.occ-card.match-interactive.linked {
+    border-color: var(--highlight);
+    background: rgba(245, 158, 11, 0.08);
+}
