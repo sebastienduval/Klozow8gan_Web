@@ -20,8 +20,6 @@ const seedStatus = document.getElementById('seedStatus');
 const seedAbenakiBtn = document.getElementById('seedAbenakiBtn');
 const patternStatus = document.getElementById('patternStatus');
 const patternListEl = document.getElementById('patternList');
-const wordListEl = document.getElementById('wordList');
-const wordCountEl = document.getElementById('wordCount');
 
 // Linking DOM refs
 const linkStatus = document.getElementById('linkStatus');
@@ -317,8 +315,6 @@ function renderOccurrences(occs) {
 
 function updateWordList() {
     const words = graph.getAllWords();
-    wordCountEl.textContent = words.length;
-    wordListEl.innerHTML = '';
     words.forEach(word => {
         const li = document.createElement('li');
         li.className = `word-chip ${activeWordFilter === word ? 'active' : ''}`;
@@ -357,7 +353,6 @@ function updateWordList() {
                 }
             }
         });
-        wordListEl.appendChild(li);
     });
 }
 
@@ -551,45 +546,6 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
-// Lexicon Actions
-function handleAddWord() {
-    const raw = wordInput.value.trim();
-    if (!raw) return;
-    const norm = raw.toLowerCase();
-    graph.addWord(norm, { raw });
-    wordInput.value = '';
-    statusMsg.textContent = `« ${norm} » ajouté`;
-    render();
-}
-
-function handleRemoveWord() {
-    const raw = wordInput.value.trim().toLowerCase();
-    if (!raw) return;
-    const ok = graph.removeWord(raw);
-    statusMsg.textContent = ok ? `« ${raw} » supprimé` : `« ${raw} » introuvable`;
-    wordInput.value = '';
-    render();
-}
-
-document.getElementById('addBtn').addEventListener('click', handleAddWord);
-wordInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') handleAddWord();
-});
-document.getElementById('removeBtn').addEventListener('click', handleRemoveWord);
-
-document.getElementById('clearBtn').addEventListener('click', () => {
-    GraphNode.nextId = 0;
-    graph = new WordPatternGraph();
-    activePattern = '';
-    activeWordFilter = null;
-    linkedMorphemesForActiveWord = [];
-    patternInput.value = '';
-    statusMsg.textContent = 'Lexique effacé';
-    seedStatus.textContent = '';
-    patternStatus.textContent = '';
-    render();
-});
-
 patternInput.addEventListener('input', () => {
     activeWordFilter = null;
     linkedMorphemesForActiveWord = [];
@@ -623,7 +579,7 @@ async function fetchDbWordsList() {
 async function seedFromAbenakiApi() {
     seedAbenakiBtn.disabled = true;
     seedStatus.style.color = 'var(--text-muted)';
-    seedStatus.textContent = 'Récupération des entrées abénaquises...';
+    seedStatus.textContent = 'Récupération des entrées abénakises...';
 
     try {
         const data = await fetchDbWordsList();
@@ -652,7 +608,7 @@ async function seedFromAbenakiApi() {
         linkedMorphemesForActiveWord = [];
         patternInput.value = '';
         seedStatus.style.color = 'var(--entry-color)';
-        seedStatus.textContent = `${count} entrées abénaquises chargées`;
+        seedStatus.textContent = `${count} entrées abénakises chargées`;
         render();
     } catch (err) {
         seedStatus.style.color = 'var(--danger)';
