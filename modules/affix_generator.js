@@ -184,7 +184,7 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
         else if ( order == VerbalOrder.CONJUNCT )
         {
             endings = new Map();
-            endings.set("a", ["aa", "an", "at", "aak", "aak", "aakw", "a8dit"]);
+            endings.set("a", ["aa", "aan", "at", "aak", "aak", "aakw", "a8dit"]);
             endings.set("i", ["ia", "ian", "it", "iak", "iak", "iakw", "i8dit"]);            
             endings.set("8", ["8k", "8an", "8t", "8ak", "8ak", "8akw", "88dit"]);
             endings.set("o", ["oa", "oan", "ot", "oak", "oak", "oakw", "oodit"]);

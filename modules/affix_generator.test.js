@@ -128,7 +128,7 @@ describe("Génération d'affixes", () =>
                 {
                     describe("Affirmatif", () => 
                     {
-                        let expected = ["alokaa","alokan","alokat","alokaak","alokaak","alokaakw", "aloka8dit"];
+                        let expected = ["alokaa","alokaan","alokat","alokaak","alokaak","alokaakw", "aloka8dit"];
                         let results = generateEveryVerbAffix('aloka', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
                         test(expected, results);
                     });                  
