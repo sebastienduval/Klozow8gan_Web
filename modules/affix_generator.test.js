@@ -124,6 +124,15 @@ describe("Génération d'affixes", () =>
                         test(expected, results);                        
                     });                    
                 });
+                describe("Ordre conjonctif", () => 
+                {
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["alokaa","alokan","alokat","alokaak","alokaak","alokaakw", "aloka8dit"];
+                        let results = generateEveryVerbAffix('aloka', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });                  
+                });                
             });
             describe("Patron en I et Ï", () => 
             {   

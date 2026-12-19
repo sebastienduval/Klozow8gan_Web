@@ -181,6 +181,15 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
             endings.set("om", ["", "a", "", "omoda", "omoda", "omokw", ""]);
             endings.set("im", ["", "ia", "", "imoda", "imoda", "imokw", ""]);            
         }
+        else if ( order == VerbalOrder.CONJUNCT )
+        {
+            endings = new Map();
+            endings.set("a", ["aa", "an", "at", "aak", "aak", "aakw", "a8dit"]);
+            endings.set("i", ["ia", "ian", "it", "iak", "iak", "iakw", "i8dit"]);            
+            endings.set("8", ["8k", "8an", "8t", "8ak", "8ak", "8akw", "88dit"]);
+            endings.set("o", ["oa", "oan", "ot", "oak", "oak", "oakw", "oodit"]);
+            endings.set("m", ["ma", "man", "mt", "mak", "mak", "makw", "moodit"]);            
+        }        
         else
         {
             if ( !isDefinite )
@@ -302,7 +311,7 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
         {
             for (let [key, value] of  endings.entries()) 
             {   
-                //console.log(key);             
+                console.log(key);             
                 if ( root.endsWith(key) )
                 {
                     return [endings.get(key)[index], root.slice(0, root.length-key.length), root.at(-1)];
@@ -369,6 +378,13 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
     }    
     
     const [ending, strippedRoot, lastChar] = GenerateEnding(index, root, order, tense, isDefinite, animacy, isNegative)
+
+    if ( order == VerbalOrder.CONJUNCT )
+    {
+        console.log(strippedRoot);
+        console.log(ending)
+        console.log(GetPluralEnding(index, isPlural, animacy, isNegative, lastChar));
+    }
 
     return GetIntro(order, tense, isNegative) 
         + GeneratePronoun(root, index, order, isDefinite) 
