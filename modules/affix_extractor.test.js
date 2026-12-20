@@ -445,7 +445,14 @@ describe("Extraction d'affixes", () =>
           {
             DoTest(dict, root, undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
           });                       
-        });         
+        });
+        describe("Ordre conjonctif", () => 
+        {        
+          describe("Affirmatif", () => 
+          {
+            DoTest(dict, root, undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+          });                     
+        });                  
       });
       describe("Patron en Ï", () => 
       { 
@@ -483,7 +490,14 @@ describe("Extraction d'affixes", () =>
           {
             DoTest(dict, root, undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
           });                       
-        });               
+        });
+        describe("Ordre conjonctif", () => 
+        {        
+          describe("Affirmatif", () => 
+          {
+            DoTest(dict, root, undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+          });                     
+        });                        
       });
     });
     describe("VTA", () => 
@@ -572,7 +586,14 @@ describe("Extraction d'affixes", () =>
           {
             DoTest(dict, root, undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
           });                       
-        });                
+        });
+        describe("Ordre conjonctif", () => 
+        {        
+          describe("Affirmatif", () => 
+          {
+            DoTest(dict, root, undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+          });                     
+        });                         
       });      
     });
     describe("VTI", () => 
@@ -661,7 +682,14 @@ describe("Extraction d'affixes", () =>
           {
             DoTest(dict, root, undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
           });                    
-        });                
+        });
+        describe("Ordre conjonctif", () => 
+        {        
+          describe("Affirmatif", () => 
+          {
+            DoTest(dict, root, undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+          });                     
+        });                         
       });
       describe("Patron en M", () => 
       {     
@@ -746,7 +774,14 @@ describe("Extraction d'affixes", () =>
           {
             DoTest(dict, root, undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
           });                     
-        });               
+        });
+        describe("Ordre conjonctif", () => 
+        {        
+          describe("Affirmatif", () => 
+          {
+            DoTest(dict, root, undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+          });                     
+        });                        
       });      
     });      
   });

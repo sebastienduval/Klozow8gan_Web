@@ -128,7 +128,7 @@ describe("Génération d'affixes", () =>
                 {
                     describe("Affirmatif", () => 
                     {
-                        let expected = ["alokaa","alokaan","alokat","alokaak","alokaak","alokaakw", "aloka8dit"];
+                        let expected = ["alokaa","alokaan","alokat","alokaak","alokaakw","alokaakw", "alokaadit"];
                         let results = generateEveryVerbAffix('aloka', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
                         test(expected, results);
                     });                  
@@ -291,7 +291,22 @@ describe("Génération d'affixes", () =>
                         let results = generateEveryVerbAffix('aï', undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
                         test(expected, results);                        
                     });                                        
-                });                            
+                });
+                describe("Ordre conjonctif", () => 
+                {
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["michia","michian","michit","michiak","michiakw","michiakw", "michidit"];
+                        let results = generateEveryVerbAffix('michi', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["aïa","aïan","aït","aïak","aïakw","aïakw", "aïdit"];
+                        let results = generateEveryVerbAffix('aï', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });                                      
+                });                                         
             });
         });
         describe("VTA", () => 
