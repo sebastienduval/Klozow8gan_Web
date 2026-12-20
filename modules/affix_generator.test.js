@@ -296,7 +296,7 @@ describe("Génération d'affixes", () =>
                 {
                     describe("Affirmatif", () => 
                     {
-                        let expected = ["michia","michian","michit","michiak","michiakw","michiakw", "michidit"];
+                        let expected = ["michia","michian","michit","michiak","michiakw","michiakw", "michiidit"];
                         let results = generateEveryVerbAffix('michi', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
                         test(expected, results);
                     });

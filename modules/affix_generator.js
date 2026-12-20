@@ -185,8 +185,8 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
         {
             endings = new Map();
             endings.set("a", ["aa", "aan", "at", "aak", "aakw", "aakw", "aadit"]);
-            endings.set("i", ["ia", "ian", "it", "iak", "iakw", "iakw", "idit"]);        
-            endings.set("ï", ["ïa", "ïan", "ït", "ïak", "ïakw", "ïakw", "ïdit"]);            
+            endings.set("i", ["ia", "ian", "it", "iak", "iakw", "iakw", "iidit"]);        
+            endings.set("ï", ["ïa", "ïan", "ït", "ïak", "ïakw", "ïakw", "ïidit"]);            
             endings.set("8", ["8k", "8an", "8t", "8ak", "8ak", "8akw", "88dit"]);
             endings.set("o", ["oa", "oan", "ot", "oak", "oak", "oakw", "oodit"]);
             endings.set("m", ["ma", "man", "mt", "mak", "mak", "makw", "moodit"]);            
