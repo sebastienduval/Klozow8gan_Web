@@ -302,7 +302,7 @@ describe("Génération d'affixes", () =>
                     });
                     describe("Affirmatif", () => 
                     {
-                        let expected = ["aïa","aïan","aït","aïak","aïakw","aïakw", "aïdit"];
+                        let expected = ["aïa","aïan","aït","aïak","aïakw","aïakw", "aïidit"];
                         let results = generateEveryVerbAffix('aï', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
                         test(expected, results);
                     });                                      
@@ -544,7 +544,16 @@ describe("Génération d'affixes", () =>
                         let results = generateEveryVerbAffix('namih8', undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
                         test(expected, results);                        
                     });                                       
-                });                
+                });
+                describe("Ordre conjonctif", () => 
+                {                
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["namih8k","namih8an","namih8t","namih8ak","namih8akw","namih8akw", "namih88dit"];
+                        let results = generateEveryVerbAffix('namih8', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });
+                });                    
             });
         });
         describe("VTI", () => 
@@ -782,7 +791,16 @@ describe("Génération d'affixes", () =>
                         let results = generateEveryVerbAffix('askawito', undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
                         test(expected, results);                        
                     });                                       
-                });                 
+                }); 
+                describe("Ordre conjonctif", () => 
+                {                
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["askawitoa","askawitoan","askawitot","askawitoak","askawitoakw","askawitoakw", "askawitoodit"];
+                        let results = generateEveryVerbAffix('askawito', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });
+                });                                    
             });
             describe("Patron en M", () => 
             {       
@@ -1053,7 +1071,16 @@ describe("Génération d'affixes", () =>
                         let results = generateEveryVerbAffix('ponagim', undefined, VerbalOrder.IMPERATIVE, VerbalTense.PRESENT, false, false, true);
                         test(expected, results);                        
                     });                     
-                });                
+                });
+                describe("Ordre conjonctif", () => 
+                {                
+                    describe("Affirmatif", () => 
+                    {
+                        let expected = ["waj8nema","waj8neman","waj8nek","waj8nemak","waj8nemakw","waj8nemakw", "waj8nemoodit"];
+                        let results = generateEveryVerbAffix('waj8nem', undefined, VerbalOrder.CONJUNCT, VerbalTense.PRESENT, false, false, false);
+                        test(expected, results);
+                    });
+                });                                
             });
         });  
     });  

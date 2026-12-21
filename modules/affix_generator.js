@@ -189,7 +189,8 @@ export function generateVerbAffix(root, index, animacy, order, tense, isPlural, 
             endings.set("ï", ["ïa", "ïan", "ït", "ïak", "ïakw", "ïakw", "ïidit"]);            
             endings.set("8", ["8k", "8an", "8t", "8ak", "8ak", "8akw", "88dit"]);
             endings.set("o", ["oa", "oan", "ot", "oak", "oak", "oakw", "oodit"]);
-            endings.set("m", ["ma", "man", "mt", "mak", "mak", "makw", "moodit"]);            
+            /// Must handle em, am, om, im
+            endings.set("m", ["ma", "man", "ek", "mak", "mak", "makw", "moodit"]);            
         }        
         else
         {
