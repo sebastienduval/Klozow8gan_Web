@@ -56,7 +56,7 @@ function Translate()
         if ( result != null )
         {
             let temp = result.entry[Dictionary.FRENCH];
-            resultMessage = temp;
+            resultMessage = "<strong>" + temp + "</strong>";
             resultMessage += " (";
                     
             let wordType = nthToken(result.entry.Type, ";", 0);
@@ -87,7 +87,8 @@ function Translate()
         }
         else
         {
-            resultMessage = word;
+            // Untranslatable words are highlighted in red
+            resultMessage = '<span style="color: red;">' + word + '</span>';
         }
         document.getElementById("translation").innerHTML += resultMessage + " | ";
     }
