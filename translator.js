@@ -20,9 +20,17 @@ function Translate()
     for ( let word of words )
     {
         word = word.toLowerCase();
-        let context = new ExtractionContext(dict, word);
+
+        // Check if the token is punctuation. Punctuation should only pass through.
+        if (/[ .,!?]/.test(word)) {
+            let resultMessage = "<strong>" + word + "</strong>";
+            document.getElementById("translation").innerHTML += resultMessage + " | ";
+            continue;
+        }
+
+        let context = new ExtractionContext(dict, word);        
         context.entry = dict.findEntry(Dictionary.ABENAKI, word);
-        
+
         let result = context;
         if ( context.entry == null )
         {
