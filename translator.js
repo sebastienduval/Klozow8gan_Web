@@ -3,7 +3,7 @@ import { Dictionary } from "./modules/dictionary.js";
 import { verbConfig } from "./modules/verb_config.js";
 import { VerbalOrder } from "./modules/verbal_order.js";
 import { nthToken,replaceChar } from "./modules/string.js";
-import { isVerb } from "./modules/verb_type.js";
+import { isVerb, isVerbOfType } from "./modules/verb_type.js";
 
 function Translate()
 {    
@@ -55,9 +55,13 @@ function Translate()
         
         if ( context.entry == null || isVerb(result.entry.Type) )
         {
-            let results = extract(context, verbConfig);             
-            result = results.length > 0 ? results[0] : null;
-            console.log("Try extract verb affixes for " + word + "(" + (results.length > 0? "success" : "failure") + ")");
+            // Must support VII properly later.
+            if ( !result.entry.Type == "VII;3;s;présent" )
+            {
+                let results = extract(context, verbConfig);             
+                result = results.length > 0 ? results[0] : null;
+                console.log("Try extract verb affixes for " + word + "(" + (results.length > 0? "success" : "failure") + ")");
+            }
         }
 
         let resultMessage = "";
