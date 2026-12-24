@@ -2,6 +2,7 @@ import { extractPluralAffix, extractLocativeAffix, extractPossessiveAffix, extra
 import { generatePossessiveAffix, generateVerbAffix, generateEveryVerbAffix } from "./affix_generator.js";
 import { Animacy } from "./animacy.js";
 import { Person } from "./person.js";
+import { Noun } from "./noun.js";
 import { Dictionary } from "./dictionary.js";
 import { verbConfig } from "./verb_config.js";
 import { VerbalOrder } from "./verbal_order.js"
@@ -231,15 +232,18 @@ describe("Extraction d'affixes", () =>
           {"French":"Femme","Type":"NA","Abenaki":"phanem","Meta":"Nom;Objet"}, 
           {"French":"Marmotte","Type":"NA","Abenaki":"agaskw","Meta":"Nom;Objet"},  
           {"French":"Saumon","Type":"NA","Abenaki":"mskwamagw","Meta":"Nom;Objet"},
-          {"French":"Frêne blanc","Type":"NA","Abenaki":"8gmakw","Meta":"Nom;Objet"},           
+          {"French":"Frêne blanc","Type":"NA","Abenaki":"8gmakw","Meta":"Nom;Objet"},
+          {"French":"Raquette","Type":"NAi","Abenaki":"8gem","Meta":"Nom;Objet"},
+          {"French":"Ma mitaine","Type":"NAD","Abenaki":"Neljas","Meta":"Nom;Objet"},          
         ]);  
 
         for ( let entry of dict.dictionary )
         {
+          const noun = new Noun(entry.Type);
           let word = entry["Abenaki"];
           describe(word + " singulier", () => 
-          {
-            let results = generatePossessiveAffix(word, true, false);
+          {          
+            let results = generatePossessiveAffix(word, true, false, noun.isTransferable, noun.isDependent);
             for ( let i = 0; i < results.length; i++ )
             {
               it(results[i] + " -> " + word + " + [Possessif]", () => {
@@ -257,7 +261,7 @@ describe("Extraction d'affixes", () =>
           }); 
           describe(word + " pluriel", () => 
           {
-            let results = generatePossessiveAffix(word, true, true);
+            let results = generatePossessiveAffix(word, true, true, noun.isTransferable, noun.isDependent);
             for ( let i = 0; i < results.length; i++ )
             {
               it(results[i] + " -> " + word + " + [Possessif] + [Plural]", () => {
@@ -278,14 +282,17 @@ describe("Extraction d'affixes", () =>
           {"French":"Livre","Type":"NI","Abenaki":"awikhigan","Meta":"Nom;Objet"},
           {"French":"Drapeau","Type":"NI","Abenaki":"mdawagen","Meta":"Nom;Objet"},    
           {"French":"Feuille d'arbre","Type":"NI","Abenaki":"wanibagw","Meta":"Nom;Objet"},
+          {"French":"Terre","Type":"NIi","Abenaki":"Aki","Meta":"Nom;Objet"},
+          {"French":"Mon bas","Type":"NID","Abenaki":"Ndas","Meta":"Nom;Objet"},
         ]);
 
         for ( let entry of dict.dictionary )
         {
+          const noun = new Noun(entry.Type);
           let word = entry["Abenaki"];
           describe(word + " singulier", () => 
           {
-            let results = generatePossessiveAffix(word, false, false);
+            let results = generatePossessiveAffix(word, false, false, noun.isTransferable, noun.isDependent);
             for ( let i = 0; i < results.length; i++ )
             {
               it(results[i] + " -> " + word + " + [Possessif]", () => {
@@ -299,7 +306,7 @@ describe("Extraction d'affixes", () =>
           });
           describe(word + " pluriel", () => 
           {
-            let results = generatePossessiveAffix(word, false, true);
+            let results = generatePossessiveAffix(word, false, true, noun.isTransferable, noun.isDependent);
             for ( let i = 0; i < results.length; i++ )
             {
               it(results[i] + " -> " + word + " + [Possessif] + [Plural]", () => {

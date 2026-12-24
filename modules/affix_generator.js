@@ -5,9 +5,14 @@ import { VerbalTense } from "./verbal_tense.js"
 
 const Pronouns = ["n", "k", "w", "n", "k", "k", "w"];
 
-export function generatePossessiveAffix(noun, animate, plural)
+// transferable should not be optional.
+export function generatePossessiveAffix(noun, animate, plural, transferable, dependent=false)
 {
-    function GeneratePronoun(noun, index)
+    let substantiveNoun = noun;
+    if (dependent) {
+        substantiveNoun = noun.substring(1);
+    }
+    function GeneratePronoun(noun, index, dependent)
     {
         if ( startsWithVowel(noun) )
         {
@@ -16,8 +21,13 @@ export function generatePossessiveAffix(noun, animate, plural)
         return Pronouns[index];
     }
 
-    function GenerateSingularPossive(noun)
+    // transferable should not be optional.
+    function GenerateSingularPossive(noun, transferable)
     {
+        if ( !transferable )
+        {
+            return noun;
+        }
         if ( noun.endsWith("an") )
         {
             return noun;
@@ -77,7 +87,7 @@ export function generatePossessiveAffix(noun, animate, plural)
     var result = [];
     for ( var i = 0; i < Pronouns.length; i ++ )
     {
-        result.push(GeneratePronoun(noun, i)+GenerateSingularPossive(noun)+GetPersonFinal(animate, i)+GetPlural(animate, plural, i));
+        result.push(GeneratePronoun(noun, i, dependent)+GenerateSingularPossive(substantiveNoun, transferable)+GetPersonFinal(animate, i)+GetPlural(animate, plural, i));
     }
     return result;
 }

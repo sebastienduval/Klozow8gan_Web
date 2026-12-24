@@ -1,5 +1,6 @@
 import { generatePossessiveAffix, generateEveryVerbAffix } from "./affix_generator.js";
 import { Animacy } from "./animacy.js"
+import { Noun } from "./noun.js"
 import { VerbalOrder } from "./verbal_order.js"
 import { VerbalTense } from "./verbal_tense.js";
 
@@ -12,8 +13,9 @@ describe("Génération d'affixes", () =>
     {
         describe("Awasos", () =>
         {
+            const noun = new Noun("NA");
             let expected = ["ndawasosem","kdawasosem","wdawasosema","ndawasosemna","kdawasosemna","kdawasosemw8", "wdawasosemw8"];
-            let results = generatePossessiveAffix("awasos", true, false);
+            let results = generatePossessiveAffix("awasos", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
             for ( let i = 0; i < expected.length; i++ )
             {
                 it(expected[i], () =>
@@ -22,6 +24,84 @@ describe("Génération d'affixes", () =>
                 });
             }
         });
+        describe("8wdi", () =>
+        {
+            const noun = new Noun("NI");
+            let expected = ["nd8wdim","kd8wdim","wd8wdim","nd8wdimna","kd8wdimna","kd8wdimw8", "wd8wdimw8"];
+            let results = generatePossessiveAffix("8wdi", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });        
+        describe("Klh8gan", () =>
+        {
+            const noun = new Noun("NI");
+            let expected = ["nklh8gan","kklh8gan","wklh8gan","nklh8ganna","kklh8ganna","kklh8ganw8", "wklh8ganw8"];
+            let results = generatePossessiveAffix("klh8gan", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });
+        describe("8gem", () =>
+        {
+            const noun = new Noun("NAi");
+            let expected = ["nd8gem","kd8gem","wd8gema","nd8gemna","kd8gemna","kd8gemw8", "wd8gemw8"];
+            let results = generatePossessiveAffix("8gem", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });
+        describe("Neljas", () =>
+        {
+            const noun = new Noun("NAD");
+            let expected = ["neljas","keljas","weljasa","neljasna","keljasna","keljasw8", "weljasw8"];
+            let results = generatePossessiveAffix("neljas", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });                      
+        describe("Aki", () =>
+        {
+            const noun = new Noun("NIi");
+            let expected = ["ndaki","kdaki","wdaki","ndakina","kdakina","kdakiw8", "wdakiw8"];
+            let results = generatePossessiveAffix("aki", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });
+        describe("Ndas", () =>
+        {
+            const noun = new Noun("NID");
+            let expected = ["ndas","kdas","wdas","ndasna","kdasna","kdasw8", "wdasw8"];
+            let results = generatePossessiveAffix("ndas", noun.isAnimate, false, noun.isTransferable, noun.isDependent);
+            for ( let i = 0; i < expected.length; i++ )
+            {
+                it(expected[i], () =>
+                {
+                    assert.equal(results[i], expected[i]);
+                });
+            }
+        });            
     });
 
     describe("Conjugaisons", () => 
